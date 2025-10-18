@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Wishlist - StayHub</title>
+
+  <!-- Bootstrap & Main Styles -->
+  <link href="css/bootstrap.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+
+  <style>
+    /* ✅ Wishlist Page Styling */
+    body.wishlist-page {
+      background-color: #f8f9fa;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .wishlist-page h1 {
+      text-align: center;
+      margin-top: 2rem;
+      color: #198754;
+      font-weight: 700;
+    }
+
+    .wishlist-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-bottom: 3rem;
+    }
+
+    .wishlist-container .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.2s ease-in-out;
+      background-color: #fff;
+    }
+
+    .wishlist-container .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .wishlist-container img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .wishlist-container .card-body {
+      padding: 1rem 1.2rem;
+    }
+
+    .wishlist-container h4 {
+      color: #333;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .wishlist-container p.meta {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .wishlist-container p.price {
+      color: #198754;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .btn-remove {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn-remove:hover {
+      background-color: #b02a37;
+    }
+
+    .empty-wishlist {
+      text-align: center;
+      margin-top: 3rem;
+      color: #666;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+
+<body class="wishlist-page">
+  <!-- ✅ Header -->
+  <header class="navbar navbar-expand-lg bg-white navbar-light px-4 py-3 shadow-sm">
+    <a href="index.html" class="navbar-brand d-flex align-items-center">
+      <h1 class="m-0 text-primary">StayHub</h1>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+      <div class="navbar-nav ms-auto">
+        <a href="index.html" class="nav-item nav-link">Home</a>
+        <a href="about.html" class="nav-item nav-link">About</a>
+        <a href="wishlist.html" class="nav-item nav-link active text-success fw-bold">Wishlist</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ✅ Wishlist Section -->
+  <section class="wishlist-page">
+    <div class="container">
+      <h1>Your Wishlist</h1>
+
+      <div id="empty-message" class="empty-wishlist" style="display: none;">
+        ❤️ You haven’t added any houses yet.
+      </div>
+
+      <div id="wishlist" class="wishlist-container">
+        <!-- Wishlist properties will load dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ JS Files -->
+  <script src="js/wishlist.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+</body>
+</html>

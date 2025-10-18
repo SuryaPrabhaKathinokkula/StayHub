@@ -1,0 +1,335 @@
+/********** Template CSS **********/
+:root {
+  --primary: #00B98E;
+  --secondary: #FF6922;
+  --light: #EFFDF5;
+  --dark: #0E2E50;
+}
+
+/*** General ***/
+body {
+  background-color: #fff;
+  color: var(--dark);
+}
+
+.back-to-top {
+  position: fixed;
+  display: none;
+  right: 45px;
+  bottom: 45px;
+  z-index: 99;
+}
+
+/*** Buttons ***/
+.btn {
+  transition: .5s;
+}
+
+.btn-primary,
+.btn-secondary {
+  color: #fff !important;
+}
+
+.btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.btn-primary:hover {
+  background-color: #02936e !important;
+}
+
+.btn-secondary {
+  background-color: var(--secondary) !important;
+  border-color: var(--secondary) !important;
+}
+
+.btn-secondary:hover {
+  background-color: #e65b1c !important;
+}
+
+.btn-square,
+.btn-sm-square,
+.btn-lg-square {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+}
+
+/*** Navbar ***/
+.nav-bar {
+  position: relative;
+  transition: .5s;
+  z-index: 9999;
+}
+
+.navbar {
+  box-shadow: 0 0 30px rgba(0, 0, 0, .08);
+}
+
+.navbar-light .navbar-nav .nav-link {
+  color: var(--dark);
+  font-weight: 500;
+  margin-right: 30px;
+  text-transform: uppercase;
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active {
+  color: var(--primary);
+}
+
+/*** Header ***/
+.header-carousel .owl-nav .owl-prev,
+.header-carousel .owl-nav .owl-next {
+  background: var(--primary);
+  color: #fff;
+  transition: .5s;
+}
+
+.header-carousel .owl-nav .owl-prev:hover,
+.header-carousel .owl-nav .owl-next:hover {
+  background: var(--dark);
+}
+
+/*** Icons, About, Category ***/
+.icon {
+  background: #fff !important;
+  border: 1px dashed var(--primary) !important;
+  border-radius: 50px;
+  padding: 15px;
+}
+
+/*** Category Hover Effect ***/
+.cat-item div {
+  background: #fff;
+  border: 1px dashed rgba(0,185,142,.3);
+  transition: .5s;
+}
+.cat-item:hover div {
+  background: var(--primary);
+  border-color: transparent;
+}
+.cat-item:hover div * {
+  color: #fff !important;
+}
+
+/*** Property Cards ***/
+.property-item {
+  box-shadow: 0 0 30px rgba(0, 0, 0, .08);
+  background: #fff;
+  border: 1px solid rgba(0, 185, 142, 0.2);
+  transition: transform .3s;
+}
+
+.property-item:hover {
+  transform: translateY(-5px);
+}
+
+.property-item img {
+  transition: .5s;
+}
+
+.property-item:hover img {
+  transform: scale(1.1);
+}
+
+/*** Team Section ***/
+.team-item {
+  box-shadow: 0 0 30px rgba(0, 0, 0, .08);
+  transition: .5s;
+}
+
+.team-item .btn {
+  color: var(--primary);
+  background: #fff;
+}
+
+.team-item .btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/*** Testimonials ***/
+.testimonial-carousel .owl-nav .owl-prev,
+.testimonial-carousel .owl-nav .owl-next {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 40px;
+}
+
+/*** Footer ***/
+.footer .btn.btn-social {
+  color: var(--light);
+  border: 1px solid rgba(255,255,255,0.5);
+  transition: .3s;
+}
+
+.footer .btn.btn-social:hover {
+  color: var(--primary);
+  border-color: var(--light);
+}
+
+.footer .btn.btn-link:hover {
+  letter-spacing: 1px;
+}
+
+.footer .copyright {
+  border-top: 1px solid rgba(256, 256, 256, .1);
+}
+
+/*** ❤️ Wishlist Heart Button ***/
+.wishlist-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: white;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 6px 9px;
+  color: #ccc;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s, color 0.3s;
+}
+
+.wishlist-btn:hover {
+  transform: scale(1.2);
+  color: #ff4d4d;
+}
+
+.wishlist-btn.liked {
+  color: #ff4d4d;
+}
+
+/*** 🌿 Wishlist Page Styling (Green Theme) ***/
+.wishlist-page {
+  background-color: #EFFDF5;
+  padding: 50px 0;
+  min-height: 100vh;
+}
+
+.wishlist-page h1 {
+  color: var(--primary);
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+.wishlist-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 0 50px;
+}
+
+.wishlist-card {
+  background: #fff;
+  border: 1px solid rgba(0,185,142,0.3);
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wishlist-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+}
+
+.wishlist-card img {
+  width: 100%;
+  border-radius: 15px 15px 0 0;
+}
+
+.wishlist-card .card-body {
+  padding: 20px;
+}
+
+.wishlist-card .card-title {
+  font-size: 18px;
+  color: var(--dark);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.wishlist-card .card-price {
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.wishlist-card .card-city {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.wishlist-card .btn-remove {
+  background: var(--primary);
+  border: none;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.wishlist-card .btn-remove:hover {
+  background: #02936e;
+}
+
+/*** Empty Wishlist Message ***/
+.empty-wishlist {
+  text-align: center;
+  color: var(--dark);
+  font-size: 18px;
+  margin-top: 100px;
+  opacity: 0.8;
+}
+
+/*** ✅ Bootstrap Color Overrides ***/
+:root {
+  --bs-primary: #00B98E !important;
+  --bs-primary-rgb: 0,185,142;
+}
+
+.btn-primary,
+.bg-primary,
+.text-primary {
+  background-color: #00B98E !important;
+  border-color: #00B98E !important;
+  color: #fff !important;
+}
+
+a, a:hover {
+  color: #00B98E !important;
+  text-decoration: none;
+}
+
+.bg-light, .bg-blue, .section-blue {
+  background-color: #EFFDF5 !important;
+}
+.wishlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: white;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 6px 9px;
+  color: #ccc;
+  transition: 0.3s ease;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+}
+
+.wishlist-btn:hover {
+  color: var(--primary);
+  transform: scale(1.2);
+}
+
+

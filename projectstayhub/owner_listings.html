@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Properties | StayHub</title>
+
+  <link href="css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #e8f9f0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 4rem auto;
+    }
+
+    .property-card {
+      background: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .property-card h4 {
+      color: #00b894;
+      margin-bottom: 0.3rem;
+    }
+
+    .property-card p {
+      margin: 0.2rem 0;
+      color: #444;
+    }
+
+    .btn-clear {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-clear:hover {
+      background-color: #b02a37;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2 class="text-center mb-4">My Posted Properties</h2>
+    <div id="propertyList"></div>
+    <div class="text-center">
+      <button class="btn-clear" id="clearAll">Clear All Listings</button>
+    </div>
+  </div>
+
+  <script>
+    const propertyList = document.getElementById("propertyList");
+    const properties = JSON.parse(localStorage.getItem("ownerProperties")) || [];
+
+    if (properties.length === 0) {
+      propertyList.innerHTML = "<p class='text-center text-muted'>No properties added yet.</p>";
+    } else {
+      properties.forEach(p => {
+        const card = document.createElement("div");
+        card.classList.add("property-card");
+        card.innerHTML = `
+          <h4>${p.title}</h4>
+          <p><strong>Type:</strong> ${p.propertyType} (${p.adType})</p>
+          <p><strong>City:</strong> ${p.city}</p>
+          <p><strong>Price:</strong> ₹${p.price}</p>
+          <p><strong>Owner:</strong> ${p.name} (${p.phone})</p>
+        `;
+        propertyList.appendChild(card);
+      });
+    }
+
+    document.getElementById("clearAll").addEventListener("click", () => {
+      if (confirm("Are you sure you want to clear all listings?")) {
+        localStorage.removeItem("ownerProperties");
+        location.reload();
+      }
+    });
+  </script>
+</body>
+</html>

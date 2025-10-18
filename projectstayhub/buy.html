@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy Homes - StayHub</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #2e3192;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+    }
+
+    .container {
+      padding: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      color: #2e3192;
+      font-weight: bold;
+    }
+
+    .owner {
+      color: #555;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">StayHub</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#">Rent</a>
+      <a href="buy.html">Buy</a>
+      <a href="#">Sell</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <h2 style="text-align:center; margin-top:30px;">Available Homes for Sale</h2>
+
+  <div class="container">
+    <div class="card">
+      <img src="img/house1.jpg" alt="House 1">
+      <div class="card-content">
+        <h3>3BHK Apartment - Mumbai</h3>
+        <p class="price">₹85,00,000</p>
+        <p class="owner">Owner: Rajesh Kumar</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/house2.jpg" alt="House 2">
+      <div class="card-content">
+        <h3>Luxury Villa - Bangalore</h3>
+        <p class="price">₹1.25 Cr</p>
+        <p class="owner">Owner: Priya Sharma</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="img/house3.jpg" alt="House 3">
+      <div class="card-content">
+        <h3>2BHK Flat - Hyderabad</h3>
+        <p class="price">₹60,00,000</p>
+        <p class="owner">Owner: Anil Mehta</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

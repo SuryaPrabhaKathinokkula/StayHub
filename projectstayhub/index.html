@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>StayHub - Real Estate HTML Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <script src="js/wishlist.js"></script>
+
+</head>
+
+<body>
+    <div class="container-xxl bg-white p-0">
+ 
+
+        <!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg bg-white navbar-light py-0 px-4">
+  <a href="index.html" class="navbar-brand d-flex align-items-center text-center">
+    <img class="img-fluid rounded-circle" src="./img/image.png" style="width: 90px; height: 90px; object-fit: cover;"> 
+  
+    <h1 class="m-0 text-primary">StayHub</h1>
+  </a>
+  <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+
+  <div class="collapse navbar-collapse" id="navbarCollapse">
+    <div class="navbar-nav ms-auto">
+      <a href="#" id="homeLink" class="nav-item nav-link active">Home</a>
+<div class="navbar-nav ms-auto p-4 p-lg-0">
+  
+
+  <!-- 👤 Profile Dropdown -->
+  <div class="nav-item dropdown">
+    <a href="#" class="nav-link dropdown-toggle d-flex align-items-center" id="profileMenu" role="button" data-bs-toggle="dropdown">
+      <i class="fa fa-user-circle fa-lg text-primary"></i>
+    </a>
+    <div class="dropdown-menu dropdown-menu-end m-0" aria-labelledby="profileMenu">
+      <a href="login.html" class="dropdown-item" id="loginLink">Login</a>
+      <a href="#" class="dropdown-item d-none" id="logoutLink">Logout</a>
+      <a href="wishlist.html" class="dropdown-item" id="Wishlist">Wishlist</a>
+      <a href="#contact" class="dropdown-item" id="Wishlist">Contact</a>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+    </div>
+
+    <!-- Hidden initially -->
+    <a href="#" id="addPropertyBtn" class="btn btn-primary px-3 d-none">Add Property</a>
+  </div>
+</nav>
+<!-- Navbar End -->
+
+       
+
+
+        <!-- Header Start -->
+        <div class="container-fluid header bg-white p-0">
+            <div class="row g-0 align-items-center flex-column-reverse flex-md-row">
+                <div class="col-md-6 p-5 mt-lg-5">
+                    <h1 class="display-5 animated fadeIn mb-4">Find A <span class="text-primary">Perfect Home</span> To Live With Your Family</h1>
+                    <p class="animated fadeIn mb-4 pb-2">StayHub - Find Your Perfect Stay, Anywhere.</p>
+                    <a href="" class="btn btn-primary py-3 px-5 me-3 animated fadeIn">Get Started</a>
+                </div>
+                <div class="col-md-6 animated fadeIn">
+                    <div class="owl-carousel header-carousel">
+                        <div class="owl-carousel-item">
+                            <img class="img-fluid" src="img/carousel-1.jpg" alt="">
+                        </div>
+                        <div class="owl-carousel-item">
+                            <img class="img-fluid" src="img/carousel-2.jpg" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <!-- Header End -->
+
+
+        <!-- Search Start -->
+        <div class="container-fluid bg-primary mb-5 wow fadeIn" data-wow-delay="0.1s" style="padding: 35px;">
+            <div class="container">
+                <div class="row g-2">
+                    <div class="col-md-10">
+                        <div class="row g-2">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control border-0 py-3" placeholder="Search Keyword">
+                            </div>
+                            <div class="col-md-4">
+                                <select class="form-select border-0 py-3">
+                                    <option selected>Property Type</option>
+                                    <option value="1">Apartment</option>
+                                    <option value="2">Villa</option>
+                                    <option value="2">Home</option>
+                                    <option value="3">Office</option>
+                                    <option value="4">Shop</option>
+                                    <option value="5">Building</option>
+                                    <option value="6">Garage</option>
+                                    
+                                    
+                                </select>
+                            </div>
+                            <div class="col-md-4" style="position: relative;">
+  <input 
+    type="text" 
+    id="locationInput" 
+    class="form-control border-0 py-3" 
+    placeholder="Location" 
+    style="padding-left: 40px;" 
+    autocomplete="off"
+  >
+  <!-- Location icon button -->
+  <button 
+    type="button" 
+    id="locationBtn"
+    style="
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      z-index: 2;
+      line-height: 1;"
+    title="Open Google Maps"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#198754" viewBox="0 0 24 24"><path d="M12 2C8 2 5 5.03 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.97-3-7-7-7zM7 9a5 5 0 1 1 10 0 5 5 0 0 1-10 0zm5 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+  </button>
+</div>
+
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-dark border-0 w-100 py-3">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+<!-- Place this in index.html, under your location search input, e.g. after the search section -->
+
+<!-- MAP DISPLAY -->
+<div id="map" style="width: 100%; height: 400px; margin-top: 24px;"></div>
+
+<!-- Include Maps JS API with Places library -->
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCL8PVz1SZj7exrK3ME3DyuT5Iym4u_i6M&libraries=places&callback=initMap" async defer></script>
+
+<script>
+  let map;
+  let marker;
+  let autocomplete;
+  let infowindow;
+
+  function initMap() {
+    // Default center: e.g. New York
+    const defaultCenter = { lat: 40.749933, lng: -73.98633 };
+    map = new google.maps.Map(document.getElementById("map"), {
+      center: defaultCenter,
+      zoom: 13
+    });
+
+    marker = new google.maps.Marker({
+      map,
+      position: defaultCenter
+    });
+
+    infowindow = new google.maps.InfoWindow();
+    
+    // Set up autocomplete on your location input
+    const input = document.getElementById("locationInput");
+    autocomplete = new google.maps.places.Autocomplete(input, {
+      fields: ["geometry", "name", "formatted_address"]
+    });
+    autocomplete.bindTo("bounds", map);
+
+    autocomplete.addListener("place_changed", function() {
+      infowindow.close();
+      const place = autocomplete.getPlace();
+
+      if (!place.geometry) {
+        window.alert("No details for that input.");
+        return;
+      }
+
+      // Move map and marker to new location
+      map.setCenter(place.geometry.location);
+      map.setZoom(17);
+      marker.setPosition(place.geometry.location);
+      marker.setVisible(true);
+
+      // Show place details
+      infowindow.setContent('<strong>' + place.name + '</strong><br>' +
+        (place.formatted_address || ''));
+      infowindow.open(map, marker);
+    });
+  }
+</script>
+
+
+
+        <!-- Search End -->
+
+
+        <!-- Category Start -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                    <h1 class="mb-3">Property Types</h1>
+                    <p>From apartments to villas, discover diverse property options designed to fit every lifestyle and need.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <a class="cat-item d-block bg-light text-center rounded p-3" href="">
+                            <div class="rounded p-4">
+                                <div class="icon mb-3">
+                                    <img class="img-fluid" src="img/icon-apartment.png" alt="Icon">
+                                </div>
+                                <h6>Apartment</h6>
+                                <span>123 Properties</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
+                        <a class="cat-item d-block bg-light text-center rounded p-3" href="">
+                            <div class="rounded p-4">
+                                <div class="icon mb-3">
+                                    <img class="img-fluid" src="img/icon-villa.png" alt="Icon">
+                                </div>
+                                <h6>Villa</h6>
+                                <span>123 Properties</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
+                        <a class="cat-item d-block bg-light text-center rounded p-3" href="">
+                            <div class="rounded p-4">
+                                <div class="icon mb-3">
+                                    <img class="img-fluid" src="img/icon-house.png" alt="Icon">
+                                </div>
+                                <h6>Home</h6>
+                                <span>123 Properties</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
+                        <a class="cat-item d-block bg-light text-center rounded p-3" href="">
+                            <div class="rounded p-4">
+                                <div class="icon mb-3">
+                                    <img class="img-fluid" src="img/icon-housing.png" alt="Icon">
+                                </div>
+                                <h6>Office</h6>
+                                <span>123 Properties</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <a class="cat-item d-block bg-light text-center rounded p-3" href="">
+                            <div class="rounded p-4">
+                                <div class="icon mb-3">
+                                    <img class="img-fluid" src="img/icon-building.png" alt="Icon">
+                                </div>
+                                <h6>Building</h6>
+                                <span>123 Properties</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
+                        <a class="cat-item d-block bg-light text-center rounded p-3" href="">
+                            <div class="rounded p-4">
+                                <div class="icon mb-3">
+                                    <img class="img-fluid" src="img/icon-neighborhood.png" alt="Icon">
+                                </div>
+                                <h6>Townhouse</h6>
+                                <span>123 Properties</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
+                        <a class="cat-item d-block bg-light text-center rounded p-3" href="">
+                            <div class="rounded p-4">
+                                <div class="icon mb-3">
+                                    <img class="img-fluid" src="img/icon-condominium.png" alt="Icon">
+                                </div>
+                                <h6>Shop</h6>
+                                <span>123 Properties</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
+                        <a class="cat-item d-block bg-light text-center rounded p-3" href="">
+                            <div class="rounded p-4">
+                                <div class="icon mb-3">
+                                    <img class="img-fluid" src="img/icon-luxury.png" alt="Icon">
+                                </div>
+                                <h6>Garage</h6>
+                                <span>123 Properties</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Category End -->
+
+
+        <!-- About Start -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                        <div class="about-img position-relative overflow-hidden p-5 pe-0">
+                            <img class="img-fluid w-100" src="img/about.jpg">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                      <h6 class="text-success text-uppercase mb-3">Welcome to StayHub</h6>
+
+                        <h1 class="mb-4">Find Your Dream Home With Ease</h1>
+<p>Discover beautifully curated homes, apartments, and villas designed to match every lifestyle. Whether you’re buying, selling, or renting — StayHub makes finding your next space simple, fast, and secure.</p>
+<p><i class="fa fa-check text-success me-3"></i> Verified listings with trusted property owners</p>
+<p><i class="fa fa-check text-success me-3"></i> Affordable options in top-rated localities</p>
+<p><i class="fa fa-check text-success me-3"></i> Easy scheduling for visits and virtual tours</p>
+
+                        <a class="btn btn-primary py-3 px-5 mt-3" href="">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- About End -->
+
+
+        <!-- Property List Start -->
+  
+
+        <!-- Property List End -->
+
+        <!-- Footer Start -->
+        <div id="contact" class="container-fluid bg-dark text-white-50 footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Get In Touch</h5>
+                        <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>123 Street, New York, USA</p>
+                        <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+012 345 67890</p>
+                        <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@example.com</p>
+                        <div class="d-flex pt-2">
+                            <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
+                            <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Quick Links</h5>
+                        <a class="btn btn-link text-white-50" href="">About Us</a>
+                        <a class="btn btn-link text-white-50" href="">Contact Us</a>
+                        <a class="btn btn-link text-white-50" href="">Our Services</a>
+                        <a class="btn btn-link text-white-50" href="">Privacy Policy</a>
+                        <a class="btn btn-link text-white-50" href="">Terms & Condition</a>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Photo Gallery</h5>
+                        <div class="row g-2 pt-2">
+                            <div class="col-4">
+                                <img class="img-fluid rounded bg-light p-1" src="img/property-1.jpg" alt="">
+                            </div>
+                            <div class="col-4">
+                                <img class="img-fluid rounded bg-light p-1" src="img/property-2.jpg" alt="">
+                            </div>
+                            <div class="col-4">
+                                <img class="img-fluid rounded bg-light p-1" src="img/property-3.jpg" alt="">
+                            </div>
+                            <div class="col-4">
+                                <img class="img-fluid rounded bg-light p-1" src="img/property-4.jpg" alt="">
+                            </div>
+                            <div class="col-4">
+                                <img class="img-fluid rounded bg-light p-1" src="img/property-5.jpg" alt="">
+                            </div>
+                            <div class="col-4">
+                                <img class="img-fluid rounded bg-light p-1" src="img/property-6.jpg" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Newsletter</h5>
+                        <p>Dolor amet sit justo amet elitr clita ipsum elitr est.</p>
+                        <div class="position-relative mx-auto" style="max-width: 400px;">
+                            <input class="form-control bg-transparent w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
+                            <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="copyright">
+                    <div class="row">
+                        <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                            &copy; <a class="border-bottom" href="#">Your Site Name</a>, All Right Reserved. 
+							
+
+							Designed By <a class="border-bottom" href="">your Site name</a>
+                        </div>
+                        <div class="col-md-6 text-center text-md-end">
+                            <div class="footer-menu">
+                                <a href="">Home</a>
+                                <a href="">Cookies</a>
+                                <a href="">Help</a>
+                                <a href="">FQAs</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer End -->
+
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+  const tenantsLink = document.getElementById("tenantsLink");
+  const ownersLink = document.getElementById("ownersLink");
+  const homeLink = document.getElementById("homeLink");
+  const addPropertyBtn = document.getElementById("addPropertyBtn");
+  const propertySection = document.getElementById("property-list");
+
+  // Hide both initially
+  addPropertyBtn.style.display = "none";
+  if (propertySection) propertySection.style.display = "none";
+
+  tenantsLink.addEventListener("click", function(e) {
+    e.preventDefault();
+    if (propertySection) propertySection.style.display = "block"; // show listings
+    addPropertyBtn.style.display = "none"; // hide Add Property
+  });
+
+  ownersLink.addEventListener("click", function(e) {
+    e.preventDefault();
+    if (propertySection) propertySection.style.display = "none"; // hide listings
+    addPropertyBtn.style.display = "inline-block"; // show Add Property
+  });
+
+  homeLink.addEventListener("click", function(e) {
+    e.preventDefault();
+    if (propertySection) propertySection.style.display = "none"; // hide listings
+    addPropertyBtn.style.display = "none"; // hide Add Property
+  });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const tenantsLink = document.getElementById("tenantsLink");
+  const ownersLink = document.getElementById("ownersLink");
+  const propertySection = document.getElementById("property-section");
+  const ownerSection = document.getElementById("owner-section");
+
+  // Hide both initially
+  propertySection.classList.remove("active");
+  ownerSection.classList.remove("active");
+
+  tenantsLink.addEventListener("click", function(e) {
+    e.preventDefault();
+    propertySection.classList.add("active");
+    ownerSection.classList.remove("active");
+    window.scrollTo({ top: propertySection.offsetTop - 100, behavior: "smooth" });
+  });
+
+  ownersLink.addEventListener("click", function(e) {
+    e.preventDefault();
+    ownerSection.classList.add("active");
+    propertySection.classList.remove("active");
+    window.scrollTo({ top: ownerSection.offsetTop - 100, behavior: "smooth" });
+  });
+});
+</script>
+
+
+
+<!-- Dialogflow Messenger Bootstrap -->
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+<!-- Dialogflow Messenger Widget -->
+<df-messenger
+  intent="WELCOME"
+  chat-title="StayHub Assistant"
+  agent-id="dc383ca8-7734-449a-be20-5270c2141c3f"
+  language-code="en"
+></df-messenger>
+
+<!-- Optional: custom CSS overrides for styling Dialogflow messenger -->
+<style>
+  df-messenger {
+    --df-messenger-button-titlebar-color: #198754;
+    --df-messenger-button-titlebar-font-color: white;
+    --df-messenger-button-titlebar-font-family: 'Poppins', sans-serif;
+    --df-messenger-chat-background-color: #f3f6fc;
+    --df-messenger-font-color: #000000;
+    --df-messenger-font-family: 'Poppins', sans-serif;
+    --df-messenger-user-message-background: #d3e3fd;
+    --df-messenger-bot-message-background: #ffffff;
+    z-index: 10000;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    box-shadow: 0px 8px 16px rgba(25, 135, 84, 0.3);
+    border-radius: 10px;
+  }
+</style>
+
+
+<!-- ✅ Firebase v8 Authentication Control -->
+<script src="https://www.gstatic.com/firebasejs/8.0/firebase.js"></script>
+<script>
+  // Initialize Firebase (same config as your login.html)
+  // ✅ Correct Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyCsD7UN7HIzkctgBZZE3_p-UDfA38vlJc0",
+  authDomain: "fresh-entity-466605-g5.firebaseapp.com",
+  projectId: "fresh-entity-466605-g5",
+  storageBucket: "fresh-entity-466605-g5.appspot.com",
+  messagingSenderId: "1004783907685",
+  appId: "1:1004783907685:web:245538798d4cbfe3bc278c"
+};
+
+// ✅ Initialize Firebase properly
+firebase.initializeApp(firebaseConfig);
+
+// ✅ Use Firestore (not Realtime Database)
+const db = firebase.firestore();
+
+  const loginLink = document.getElementById("loginLink");
+  const signupLink = document.getElementById("signupLink");
+  const logoutLink = document.getElementById("logoutLink");
+
+  // Track login status
+  firebase.auth().onAuthStateChanged(async (user) => {
+    if (user) {
+      // Logged in → check role
+      const userDoc = await db.collection("users").doc(user.uid).get();
+      if (userDoc.exists) {
+        const role = userDoc.data().role;
+
+        // If currently on login page, redirect to role page
+        if (window.location.pathname.endsWith("login.html") || window.location.pathname.endsWith("signup.html")) {
+          if (role === "tenant") {
+            window.location.href = "tenant.html";
+          } else if (role === "landlord" || role === "owner") {
+            window.location.href = "owner.html";
+          }
+        }
+      }
+
+      // Update header dropdown
+      loginLink.classList.add("d-none");
+      signupLink.classList.add("d-none");
+      logoutLink.classList.remove("d-none");
+    } else {
+      // Not logged in
+      loginLink.classList.remove("d-none");
+      signupLink.classList.remove("d-none");
+      logoutLink.classList.add("d-none");
+    }
+  });
+
+  // Logout
+  logoutLink.addEventListener("click", async () => {
+    await firebase.auth().signOut();
+    window.location.href = "index.html";
+  });
+</script>
+
+
+
+
+
+</body>
+
+</html>
+<script>
+function getWishlist() {
+  return JSON.parse(localStorage.getItem('wishlist') || '[]');
+}
+
+function saveWishlist(wishlist) {
+  localStorage.setItem('wishlist', JSON.stringify(wishlist));
+}
+
+// Once the DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+  const cards = document.querySelectorAll('.property-item');
+
+  cards.forEach(card => {
+    const propertyId = card.getAttribute('data-id');
+    const heartBtn = card.querySelector('.wishlist-btn'); // matches .wishlist-btn in CSS
+
+    let wishlist = getWishlist();
+
+    // Show heart as filled if already liked
+    if (wishlist.includes(propertyId)) {
+      heartBtn.classList.add('liked');
+    }
+
+    // When user clicks the heart
+    heartBtn.addEventListener('click', () => {
+      wishlist = getWishlist();
+
+      if (wishlist.includes(propertyId)) {
+        // Remove from wishlist
+        wishlist = wishlist.filter(id => id !== propertyId);
+        heartBtn.classList.remove('liked');
+      } else {
+        // Add to wishlist
+        wishlist.push(propertyId);
+        heartBtn.classList.add('liked');
+      }
+
+      saveWishlist(wishlist);
+
+      // Optional: quick visual feedback (no popup)
+      heartBtn.style.transform = "scale(1.3)";
+      setTimeout(() => heartBtn.style.transform = "scale(1)", 200);
+    });
+  });
+});
+</script>

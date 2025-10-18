@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Account | Stayhub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Fonts, Icons, and CSS -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ✅ Match wishlist background */
+    body {
+      background-color: #cfebe2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ✅ Same card style as wishlist */
+    .signup-container, .login-container {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 30px 30px 20px 30px;
+      width: 100%;
+      max-width: 400px;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .account-type-btn {
+      display: inline-block;
+      width: 46%;
+      border: 2px solid #246fa8;
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 18px;
+      margin-bottom: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .account-type-btn.selected, .account-type-btn:active {
+      border-color: #ed633b;
+      background: #f7fafc;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .form-control {
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid #dfe2e6;
+      font-size: 16px;
+    }
+
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      border-radius: 8px;
+      font-size: 16px;
+      padding: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      background: #ed633b;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: #198754;
+      border: none;
+      margin-top: 8px;
+    }
+
+    .or-divider {
+      text-align: center;
+      margin: 14px auto;
+      color: #bbb;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div id="authModal" class="signup-container" style="display:none;">
+    <h2 style="text-align:center;font-weight:600;margin-bottom:21px;">Create Account</h2>
+    <p style="text-align:center;color:#6a6a6a;margin-bottom:16px;">Join Stayhub to find your perfect home or list your property</p>
+    <div style="text-align:center;margin-bottom:21px;">
+      <button id="tenantBtn" class="account-type-btn selected">Tenant<br>
+        <span style="font-size:0.9em;font-weight:400;color:#246fa8;">Looking for a place</span>
+      </button>
+      <button id="landlordBtn" class="account-type-btn">Landlord<br>
+        <span style="font-size:0.9em;font-weight:400;color:#246fa8;">Listing properties</span>
+      </button>
+    </div>
+    <form id="signupForm">
+      <div class="form-group">
+        <input type="text" class="form-control" id="signupName" placeholder="Full Name" required>
+      </div>
+      <div class="form-group">
+        <input type="email" class="form-control" id="signupEmail" placeholder="Email Address" required>
+      </div>
+      <div class="form-group">
+        <input type="password" class="form-control" id="signupPassword" placeholder="Password" required>
+      </div>
+      <div class="form-group">
+        <input type="password" class="form-control" id="signupConfirmPassword" placeholder="Confirm Password" required>
+      </div>
+      <button type="submit" class="btn-primary">Create Account</button>
+    </form>
+    <div class="or-divider">or</div>
+    <button id="googleSignupBtn" class="btn-secondary">Continue with Google</button>
+    <button id="phoneSignupBtn" class="btn-secondary">Continue with Phone</button>
+    <p style="text-align:center;color:#666;margin-top:14px;">Already have an account? <span id="showLogin" style="color:#246fa8;cursor:pointer;">Sign in</span></p>
+  </div>
+
+  <div id="loginModal" class="login-container">
+    <h2 style="text-align:center;font-weight:600;margin-bottom:21px;">Stayhub</h2>
+    <p style="text-align:center;color:#6a6a6a;margin-bottom:16px;">Welcome Back</p>
+    <form id="loginForm">
+<div style="text-align:center;margin-bottom:21px;">
+      <button id="tenantBtn" class="account-type-btn selected">Tenant<br>
+        <span style="font-size:0.9em;font-weight:400;color:#246fa8;">Looking for a place</span>
+      </button>
+      <button id="landlordBtn" class="account-type-btn">Landlord<br>
+        <span style="font-size:0.9em;font-weight:400;color:#246fa8;">Listing properties</span>
+      </button>
+    </div>
+
+      <div class="form-group">
+        <input type="email" class="form-control" id="loginEmail" placeholder="Email Address" required>
+      </div>
+      <div class="form-group">
+        <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+      </div>
+      <div style="text-align:right;font-size:0.95em;">
+        <a href="#" style="color:#246fa8;">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+    <div class="or-divider">or</div>
+    <button id="googleLoginBtn" class="btn-secondary">Continue with Google</button>
+    <button id="phoneLoginBtn" class="btn-secondary">Continue with Phone</button>
+    <p style="text-align:center;color:#666;margin-top:14px;">Don't have an account? <span id="showSignup" style="color:#246fa8;cursor:pointer;">Sign up</span></p>
+  </div>
+
+  <!-- Firebase and Auth Scripts -->
+  <!-- Place this in your login.html file -->
+...
+<!-- Firebase and Google Auth Scripts (Client ID included below) -->
+<script src="https://www.gstatic.com/firebasejs/8.0/firebase.js"></script>
+<script>
+  // Firebase config
+  // ✅ Correct Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyCsD7UN7HIzkctgBZZE3_p-UDfA38vlJc0",
+  authDomain: "fresh-entity-466605-g5.firebaseapp.com",
+  projectId: "fresh-entity-466605-g5",
+  storageBucket: "fresh-entity-466605-g5.appspot.com",
+  messagingSenderId: "1004783907685",
+  appId: "1:1004783907685:web:245538798d4cbfe3bc278c"
+};
+
+// ✅ Initialize Firebase properly
+firebase.initializeApp(firebaseConfig);
+
+// ✅ Use Firestore (not Realtime Database)
+const db = firebase.firestore();
+
+  // UI toggle logic
+  const authModal = document.getElementById('authModal');
+  const loginModal = document.getElementById('loginModal');
+  const showLogin = document.getElementById('showLogin');
+  const showSignup = document.getElementById('showSignup');
+  showLogin.onclick = () => { authModal.style.display = 'none'; loginModal.style.display = 'block'; }
+  showSignup.onclick = () => { loginModal.style.display = 'none'; authModal.style.display = 'block'; }
+
+  // User role selection
+  let userRole = 'tenant';
+  document.getElementById('tenantBtn').onclick = function() {
+    this.classList.add('selected'); document.getElementById('landlordBtn').classList.remove('selected'); userRole = 'tenant';
+  }
+  document.getElementById('landlordBtn').onclick = function() {
+    this.classList.add('selected'); document.getElementById('tenantBtn').classList.remove('selected'); userRole = 'landlord';
+  }
+
+  // Signup logic
+  // Signup logic (put in your login.html script)
+document.getElementById('signupForm').onsubmit = async function (e) {
+  e.preventDefault();
+  const name = document.getElementById('signupName').value;
+  const email = document.getElementById('signupEmail').value;
+  const password = document.getElementById('signupPassword').value;
+
+  try {
+    // Step 1: Create auth account
+    const userCredential = await firebase.auth().createUserWithEmailAndPassword(email, password);
+    const user = userCredential.user;
+
+    // Step 2: Write user profile to Firestore (wait for this to finish)
+    await firebase.firestore().collection('users').doc(user.uid).set({
+      name: name,
+      email: email,
+      role: userRole
+    });
+
+    alert('Account created!');
+    loginModal.style.display = 'block';
+    authModal.style.display = 'none';
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+
+  // LOGIN LOGIC: Redirect by role
+  document.getElementById('loginForm').onsubmit = async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+
+    try {
+      const userCredential = await firebase.auth().signInWithEmailAndPassword(email, password);
+      const user = userCredential.user;
+      // Read role from Firestore
+      const doc = await firebase.firestore().collection('users').doc(user.uid).get();
+      if (doc.exists) {
+        const role = doc.data().role;
+        if (role === 'tenant') {
+          window.location = 'tenants.html'; // always go here for tenant
+        } else if (role === 'landlord' || role === 'owner') {
+          window.location = 'owner.html';   // owner/landlord page
+        } else {
+          alert('Unknown role detected.');
+          window.location = 'index.html';
+        }
+      } else {
+        alert('User profile not found.');
+        await firebase.auth().signOut();
+        window.location = 'signup.html';
+      }
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  // GOOGLE AUTH (role-infused)
+  function googleSignIn(isSignup) {
+    var provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({
+      client_id: "1004783907685-6qsrus4feg9vt9b0hk6f0q74u8qi21dl.apps.googleusercontent.com"
+    });
+    firebase.auth().signInWithPopup(provider)
+      .then(async result => {
+        // Create/update user profile in Firestore only if signing up
+        if(isSignup) {
+          await firebase.firestore().collection('users').doc(result.user.uid).set({
+            name: result.user.displayName,
+            email: result.user.email,
+            role: userRole
+          }, {merge:true});
+        }
+        // Always fetch role for redirect after sign-in
+        const doc = await firebase.firestore().collection('users').doc(result.user.uid).get();
+        if (doc.exists) {
+          const role = doc.data().role;
+          if (role === 'tenant') {
+            window.location = 'tenants.html';
+          } else if (role === 'landlord' || role === 'owner') {
+            window.location = 'owner.html';
+          } else {
+            window.location = 'index.html';
+          }
+        } else {
+          alert('User profile not found.');
+          await firebase.auth().signOut();
+          window.location = 'signup.html';
+        }
+      }).catch(error => alert(error.message));
+  }
+  document.getElementById('googleSignupBtn').onclick = () => googleSignIn(true);
+  document.getElementById('googleLoginBtn').onclick = () => googleSignIn(false);
+
+  document.getElementById('phoneSignupBtn').onclick = function() {
+    alert('Phone authentication setup goes here!');
+  }
+  document.getElementById('phoneLoginBtn').onclick = function() {
+    alert('Phone authentication setup goes here!');
+  }
+</script>
+
+</body>
+</html>
